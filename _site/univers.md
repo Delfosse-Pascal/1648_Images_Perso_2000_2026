@@ -18,6 +18,7 @@
 - Titres : trois encres décalées qui se calent l'une sur l'autre ; avant d'apparaître, chaque lettre est un point de trame.
 - Passage d'une page à l'autre : la racle traverse l'écran et le couvre d'encre ; elle repart sur la page suivante.
 - Barre du haut : une racle, son manche gris et sa lame rouge.
+- Musique : un disque par morceau, seize anneaux de points de trame (une bande du spectre par anneau) et une peinture ronde de la collection pour étiquette.
 - Allumage : trois passages d'encre, une fois par session.
 
 **Écrans de pause.**
@@ -44,7 +45,6 @@ Phrase d'accueil : « Dans un atelier de sérigraphie, une image est faite de po
 **Retiré du socle.**
 | Élément | Pourquoi |
 |---|---|
-| Lecteur, platine, salle d'écoute, spectres, bouton Musique | aucun son dans le dossier |
 | Géode, essai de pureté, trousse, empreintes, fiches | propres aux logiciels |
 | Goniomètre, agate, violet | propres à Améthystème |
 | Une page par image | 1 401 images : galeries de 50 et visionneuse |

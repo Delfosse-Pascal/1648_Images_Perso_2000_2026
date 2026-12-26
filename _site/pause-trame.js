@@ -4,7 +4,7 @@
 "use strict";
 var D = document, S = window.SITE, E = window.EFFETS, t = null, tour = 0, jeton = 0;
 var CSS = "<style>#pause[data-style=trame]{--encre:#fff;--toile:#111}#pause[data-style=trame] .ps-horloge{inset:auto 0 0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 2.4vw;padding:1.6vh 3vw 4.2vh;background:#111}#pause[data-style=trame] .ps-heure{font-size:clamp(3.5rem,min(7vw,13vh),8rem)}#pause[data-style=trame] .ps-date{font-size:clamp(1.2rem,min(2.8vw,5vh),3rem)}" +
-  ".tm-toile{position:absolute;inset:3vh 2vw auto;width:96vw;height:76vh}#pause[data-style=trame].nue .ps-horloge{inset:0;place-content:center;align-content:center;background:none}#pause[data-style=trame].nue .ps-heure{font-size:clamp(3.5rem,21vw,24rem)}#pause[data-style=trame].nue .ps-decor{background:radial-gradient(circle,#4a4a4a 0 1.5px,transparent 2px) 0 0/14px 14px,#111;animation:tm-nue 9s linear infinite}@keyframes tm-nue{to{background-position:14px 14px,0 0}}@media(max-aspect-ratio:11/10){.tm-toile{height:70vh}}</style>";
+  ".tm-toile{scale:calc(1 + var(--grave,0)*.035);position:absolute;inset:3vh 2vw auto;width:96vw;height:76vh}#pause[data-style=trame].nue .ps-horloge{inset:0;place-content:center;align-content:center;background:none}#pause[data-style=trame].nue .ps-heure{font-size:clamp(3.5rem,21vw,24rem)}#pause[data-style=trame].nue .ps-decor{background:radial-gradient(circle,#4a4a4a 0 1.5px,transparent 2px) 0 0/14px 14px,#111;animation:tm-nue 9s linear infinite}@keyframes tm-nue{to{background-position:14px 14px,0 0}}@media(max-aspect-ratio:11/10){.tm-toile{height:70vh}}</style>";
 window.PAUSES.trame = {
   entrer: function (decor, p) {
     var k = ++jeton; decor.innerHTML = CSS + '<canvas class="tm-toile"></canvas>';

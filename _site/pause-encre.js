@@ -10,12 +10,12 @@ window.PAUSES.encre = {
     decor.innerHTML = CSS + '<canvas class="en-toile"></canvas>'; cv = decor.lastChild; x = cv.getContext("2d"); W = H = 0; taille(); der = 0; g = []; for (var i = 0; i < 13; i++) g.push(goutte(p.fige ? 9 + i % 4 : Math.random() * 12));
   },
   image: function (t) {
-    if (!cv) return; taille(); var dt = der ? Math.min(0.1, t - der) : 0, lots = {}, X, Y, k; der = t; x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
+    if (!cv) return; taille(); var B = window.EFFETS.etat.bandes, dt = der ? Math.min(0.1, t - der) : 0, lots = {}, X, Y, k; der = t; x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
     g.forEach(function (o, i) { o.t += dt; if (o.t > o.v) g[i] = goutte(0); });
     var f = g.map(function (o) { var u = o.t / o.v, e = Math.min(1, o.t / 5); return { x: o.x, y: o.y, r: o.r * (1 - Math.pow(1 - e, 3)), q: u > 0.72 ? 1 - (u - 0.72) / 0.28 : 1, c: o.c, a: o.a }; }); // naît, s'étale vite, sèche lentement
     for (Y = 0; Y < H; Y += M) for (X = 0; X < W; X += M) {
       var s = 0, b = 0, c = null; for (k = 0; k < f.length; k++) { var o = f[k], dx = X - o.x, dy = Y - o.y, d2 = (dx * dx + dy * dy) / (o.r * o.r + 1); if (d2 > 1.6) continue; var an = Math.atan2(dy, dx), v = o.q * Math.max(0, 1.15 - d2 * (1 + 0.22 * Math.sin(an * 3 + o.a) + 0.13 * Math.sin(an * 7 - o.a * 2))); s += v; if (v > b) { b = v; c = o.c; } }
-      if (c && s > 0.03) (lots[c] = lots[c] || []).push(X, Y, Math.min(1, s * 1.15));
+      if (c && s > 0.03) (lots[c] = lots[c] || []).push(X, Y, Math.min(1, s * (1.15 + (B ? B[Math.floor(X / W * 16)] : 0))));
     }
     for (c in lots) { x.fillStyle = c; x.beginPath(); var l = lots[c]; for (k = 0; k < l.length; k += 3) { var z = M * (0.18 + 0.86 * l[k + 2]), m = (M - z) / 2; x.rect(l[k] + m, l[k + 1] + m, z, z); } x.fill(); } // une maille pleine touche ses voisines : l'encre devient un aplat
   },

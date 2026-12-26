@@ -386,6 +386,8 @@ function commandes() { // faire : une fonction, ou la page où aller
     ["❖", "dossiers", "Les " + CATS.filter(function (c) { return c.dossier; }).length + " dossiers", "index.html#categories"],
     ["⌕", "mur", "Toutes les images, avec recherche, filtres et tris", "index.html#mur"],
     ["◍", "trame", "La grande trame\xa0: les images recomposent une image", "index.html#zone-toile"],
+    ["♫", "musique", "Ouvrir le lecteur de musique en fenêtre", function () { SITE.ouvrirLecteur(); }],
+    ["♪", "écoute", "La salle d’écoute\xa0: les morceaux avec leur onde", "pages/ecoute.html"],
     ["▤", "presse", "La presse\xa0: séparer une image en encres", "pages/presse.html"],
     ["№", "numéroteur", "Le numéroteur\xa0: écrire un nombre avec les chiffres décorés", "pages/numeros.html"],
     ["❚❚", "figer", "Images animées\xa0: figer ou relancer", function () { figer(lire("figer") !== "1"); toast(lire("figer") === "1" ? "Images animées figées" : "Images animées relancées"); }],
@@ -397,6 +399,7 @@ function commandes() { // faire : une fonction, ou la page où aller
   commandes.nb = c.length;
   [["trame", "trame", "l’heure faite de " + N.toLocaleString("fr-FR") + " images"], ["tambours", "tambours", "les chiffres de la collection sur des rouleaux"], ["encre", "encre", "l’encre traverse la toile"], ["affiche", "affiche", "l’heure en trois encres"], ["sechoir", "séchoir", "les épreuves sèchent sur leurs fils"]].forEach(function (p) { c.push({ ico: "◌", cle: "pause " + p[1], lib: "Écran de pause\xa0: " + p[2], cmd: true, faire: effet("veille", function (v) { v.lancer(p[0]); }) }); });
   [["non", "Ne plus afficher l’écran de pause tout seul"], ["oui", "Afficher l’écran de pause tout seul"]].forEach(function (p) { c.push({ ico: "◌", cle: "pause " + p[0], lib: p[1], cmd: true, faire: effet("veille", function (v) { v.regler(p[0] === "oui"); }) }); });
+  (window.MUSIQUES || []).forEach(function (m) { c.push({ ico: "♫", cle: "écouter " + m[1].toLowerCase(), lib: m[1], cmd: true, faire: "pages/ecoute.html#m-" + m[0] }); });
   A.ordre.forEach(function (k) { var n = A.l[k].n; c.push({ ico: "●", cle: "thème " + n.toLowerCase().replace("palette ", ""), lib: "Thème «\xa0" + n + "\xa0»", cmd: true, faire: function () { changerAmbiance(k, ambianceActive()[1]); toast("Thème «\xa0" + n + "\xa0»", A.l[k].g[0]); } }); });
   POLICES.forEach(function (p, i) { c.push({ ico: "Aa", cle: "police " + p[0].toLowerCase(), lib: "Police " + p[0], cmd: true, faire: function () { ecrire("police", p[0]); appliquerPolice(i); toast("Police\xa0: " + p[0]); } }); });
   c.forEach(function (x) { var p = x.faire; if (typeof p === "string") x.faire = function () { aller(p); }; });
@@ -655,6 +658,7 @@ window.SITE = {
 };
 
 function init() {
+  if (H.hasAttribute("data-lecteur")) { try { mire(); } catch (e) { H.classList.remove("curseur-actif"); } return; } // fenêtre du lecteur : ni menus, ni barre, ni ruban
   reparerMenus();
   dock(); passage(); figer(); D.addEventListener("error", absente, true); D.querySelectorAll("[data-i] img").forEach(function (i) { if (i.complete && i.currentSrc && !i.naturalWidth) absente({ target: i }); });
   if (CALME && CALME.addEventListener) CALME.addEventListener("change", function () { figer(); });

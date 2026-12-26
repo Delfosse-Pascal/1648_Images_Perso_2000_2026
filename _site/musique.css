@@ -1,0 +1,39 @@
+/* Entretoile : salle d'écoute (pages/ecoute.html) et lecteur en fenêtre (_site/musique.html) */
+.pistes { display: grid; gap: 1.2rem; margin: 0 0 2rem; }
+.piste { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 1.6rem; align-items: center; padding: 1rem 1.6rem 1rem 1rem; color: var(--texte); background: var(--fond-carte); border: 1.5px solid var(--bordure); border-radius: var(--coin); scroll-margin-top: calc(var(--barre) + 12px); }
+.piste:is(.joue, :target) { border-color: var(--accent1); box-shadow: 4px 4px 0 var(--c1), 8px 8px 0 var(--c2); }
+.disque { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #111111; scale: calc(1 + var(--niveau, 0) * .07); } .disque canvas { display: block; width: 100%; height: 100%; }
+.disque img { position: absolute; inset: 28.5%; width: 43%; height: 43%; border-radius: 50%; object-fit: cover; }
+.piste.joue .disque :is(canvas, img), html.lecture-en-cours .platine-disque { animation: tourne 24s linear infinite; }
+@keyframes tourne { to { rotate: 360deg; } }
+.piste video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 340px; object-fit: contain; background: #111111; border-radius: 6px; }
+.piste-titre { margin: 0; font: 600 1.45rem/1.2 var(--titre); font-stretch: 82%; color: var(--texte); overflow-wrap: anywhere; } .piste-meta { margin: .15rem 0 .6rem; font: 600 .95rem var(--ui); color: var(--texte); }
+.onde { position: relative; height: 62px; overflow: clip; cursor: pointer; color: var(--accent1); } .onde svg { display: block; width: 100%; height: 100%; } .onde .joue-part { color: var(--texte); clip-path: inset(0 calc(100% - var(--prog, 0) * 100%) 0 0); }
+.onde::after { content: ""; position: absolute; inset: 0; border-left: 3px solid var(--texte); translate: calc(var(--prog, 0) * 100%); pointer-events: none; }
+.piste-commandes { display: flex; align-items: center; gap: .9rem; margin-top: .7rem; } .piste-temps { font: 600 .95rem var(--ui); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--texte); }
+html body .piste-jouer { width: 52px; height: 52px; padding: 0; font: 700 1rem/1 var(--ui); color: var(--fond); background: var(--accent1); border: 0; border-radius: 50%; } html body .piste-jouer:hover { color: var(--fond); background: var(--texte); }
+
+/* Lecteur en fenêtre */
+html[data-lecteur] body { padding: 0 !important; }
+.platine { max-width: 460px; margin: 10px auto; padding: 16px; text-align: center; color: var(--texte); background: var(--fond-carte); border: 1.5px solid var(--bordure); border-radius: var(--coin); }
+.platine-titre { margin: .2rem 0 .6rem; font: 600 1.4rem/1.1 var(--titre); font-stretch: 82%; color: var(--accent1); }
+.platine-scene { position: relative; width: 260px; height: 260px; max-width: 100%; margin: 0 auto; }
+.platine-onde { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } #onde-anneau rect { fill: var(--accent2); } #onde-anneau rect.joue { fill: var(--texte); }
+.platine-progres { fill: none; stroke: var(--accent1); stroke-width: 4; stroke-dasharray: 0 1000; transform: rotate(-90deg); }
+.platine-disque { position: absolute; inset: 17%; border-radius: 50%; background: #111111; } #platine-figure { display: block; width: 100%; height: 100%; } .platine-disque img { position: absolute; inset: 28.5%; width: 43%; height: 43%; border-radius: 50%; object-fit: cover; }
+.titre-piste { min-height: 1.6em; margin: .7rem 0; font: 700 1.05rem/1.4 var(--ui); color: var(--texte); overflow-wrap: anywhere; }
+.temps { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .5rem; align-items: center; font: 600 .9rem var(--ui); font-variant-numeric: tabular-nums; color: var(--texte); } .temps input { width: 100%; }
+.platine input[type="range"] { accent-color: var(--accent1); min-height: 24px; }
+.commandes { display: flex; justify-content: center; align-items: center; gap: 6px; margin: .8rem 0; }
+html body .commandes button { width: 46px; height: 46px; padding: 0; font: 600 1.1rem/1 var(--ui); color: var(--texte); background: var(--fond); border: 1.5px solid var(--bordure); border-radius: 50%; }
+html body .commandes button:is(:hover, [aria-pressed="true"], .btn-lecture) { color: var(--fond); background: var(--accent1); border-color: var(--accent1); } html body .commandes .btn-lecture { width: 62px; height: 62px; } html body .commandes .btn-lecture:hover { background: var(--texte); }
+.volume { display: flex; gap: .5rem; align-items: center; justify-content: center; font: 600 .9rem var(--ui); color: var(--texte); }
+.liste-pistes { margin: 1rem 0 0; padding: 0; list-style: none; text-align: left; }
+html body .liste-pistes button { width: 100%; min-height: 40px; padding: .5rem .7rem; font: 500 .95rem/1.35 var(--ui); color: var(--texte); background: transparent; border: 0; border-radius: 6px; text-align: left; overflow-wrap: anywhere; }
+html body .liste-pistes button:is(:hover, [aria-current="true"]) { color: var(--fond); background: var(--accent1); }
+
+@media (max-width: 620px) { .piste { grid-template-columns: minmax(0, 1fr); padding: 1rem; } .disque { width: 190px; } .piste video { width: 190px; } }
+@media (forced-colors: active) { .piste, .piste-jouer, .commandes button { border: 1px solid ButtonText !important; } .onde { color: CanvasText; } .onde .joue-part { color: Highlight; } #onde-anneau rect { fill: CanvasText; } #onde-anneau rect.joue { fill: Highlight; } .disque, .platine-disque { forced-color-adjust: none; } }
+@media print { .piste-commandes { display: none !important; } .piste { break-inside: avoid; } .onde { color: #444444; } }
+@media (prefers-reduced-motion: reduce) { .disque :is(canvas, img), .platine-disque { animation: none !important; } }
+html.effets-reduits :is(.disque canvas, .disque img, .platine-disque) { animation: none !important; }

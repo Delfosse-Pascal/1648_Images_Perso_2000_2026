@@ -97,7 +97,7 @@ def liste():
     """(dossier, sous-dossier, chemin relatif) : la racine d'abord, puis chaque dossier, ses fichiers, puis ses sous-dossiers."""
     res, autres, prives = [], [], ecartes() | {c for c, *_ in doublons.trouver()}   # une copie exacte n'est montrée qu'une fois
     for d, sous, fs in os.walk(RACINE):
-        sous[:] = sorted((s for s in sous if not (d == RACINE and s in ("_site", "pages", ".git"))), key=naturel)
+        sous[:] = sorted((s for s in sous if not (d == RACINE and s in ("_site", "pages", ".git", "musique"))), key=naturel)
         r = os.path.relpath(d, RACINE).replace("\\", "/")
         p = [] if r == "." else r.split("/")
         for f in sorted(fs, key=naturel):

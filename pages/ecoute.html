@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../" data-bureau="../../" data-page="ecoute">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La salle d’écoute · Entretoile</title>
+<meta name="description" content="16 morceaux à écouter, avec leur onde et leur spectre mesurés.">
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<!-- Nos fichiers APRÈS les externes : ils ont le dernier mot. capacites.js et ambiances.js sont synchrones (radar, anti-flash) -->
+<script src="../_site/capacites.js"></script>
+<script src="../_site/ambiances.js"></script>
+<link rel="stylesheet" href="../_site/site.css">
+<link rel="stylesheet" href="../_site/pieces.css">
+<link rel="stylesheet" href="../_site/musique.css">
+<script src="../../11111111/_Bibliotheque_Sites/sites.js" defer></script>
+<script src="../_site/donnees.js" defer></script>
+<script src="../_site/site.js" defer></script>
+<script src="../_site/effets.js" defer></script>
+<script src="../_site/musique.js" defer></script>
+<script src="../_site/lumiere.js" defer></script>
+</head>
+<body class="page-outil">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="dock" role="toolbar" aria-label="Outils du site">
+  <a id="btn-accueil" class="dock-btn" href="../index.html" aria-label="Accueil"><span class="dock-ico" aria-hidden="true"><span class="glyphe">⌂</span></span><span class="dock-lib">Accueil</span></a>
+  <button id="btn-police" class="dock-btn" type="button" aria-label="Calligraphie : changer de police"><span class="dock-ico" aria-hidden="true"><span class="glyphe glyphe-police">Aa</span></span><span class="dock-lib">Calligraphie</span></button>
+  <button id="btn-ambiances" class="dock-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Thèmes : ouvrir la roue des thèmes"><span class="dock-ico" aria-hidden="true"><span class="glyphe">◐</span></span><span class="dock-lib">Thèmes</span></button>
+  <button id="btn-musique" class="dock-btn" type="button" aria-label="Musique : ouvrir le lecteur en fenêtre"><span class="dock-ico" aria-hidden="true"><i class="eq"><b></b><b></b><b></b></i><span class="glyphe">♫</span></span><span class="dock-lib">Musique</span></button>
+  <button id="btn-console" class="dock-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Console de bord (Ctrl+K)" aria-keyshortcuts="Control+K /"><span class="dock-ico" aria-hidden="true"><span class="glyphe">⌘</span></span><span class="dock-lib">Console</span></button>
+  <button id="btn-hasard" class="dock-btn" type="button" aria-label="Une image au hasard"><span class="dock-ico" aria-hidden="true"><span class="glyphe">⚄</span></span><span class="dock-lib">Hasard</span></button>
+  <button id="btn-spectacle" class="dock-btn" type="button" aria-haspopup="dialog" aria-label="Spectacle : les images en plein écran"><span class="dock-ico" aria-hidden="true"><span class="glyphe">✺</span></span><span class="dock-lib">Spectacle</span></button>
+</div>
+<nav class="social-menu" aria-label="Réseaux sociaux">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank" rel="noopener">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank" rel="noopener">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank" rel="noopener">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank" rel="noopener">YouTube</a></li>
+  </ul>
+</nav>
+<header class="ancre-menu"></header>
+<canvas id="lumiere" aria-hidden="true"></canvas>
+<div id="aurore" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="barre-lecture" aria-hidden="true"></div>
+<svg class="filtres" width="0" height="0" aria-hidden="true" focusable="false"><filter id="verre" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008 .013" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<main id="contenu">
+<nav class="fil" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true"> › </span><span aria-current="page">La salle d’écoute</span></nav>
+<header class="pages-tete">
+<h1 id="titre-site" class="titre-cinetique" aria-label="La salle d’écoute"><span aria-hidden="true"><span class="mot"><span class="l" data-l="L" style="--i:0">L</span><span class="l" data-l="a" style="--i:1">a</span></span> <span class="mot"><span class="l" data-l="s" style="--i:3">s</span><span class="l" data-l="a" style="--i:4">a</span><span class="l" data-l="l" style="--i:5">l</span><span class="l" data-l="l" style="--i:6">l</span><span class="l" data-l="e" style="--i:7">e</span></span> <span class="mot"><span class="l" data-l="d" style="--i:9">d</span><span class="l" data-l="’" style="--i:10">’</span><span class="l" data-l="é" style="--i:11">é</span><span class="l" data-l="c" style="--i:12">c</span><span class="l" data-l="o" style="--i:13">o</span><span class="l" data-l="u" style="--i:14">u</span><span class="l" data-l="t" style="--i:15">t</span><span class="l" data-l="e" style="--i:16">e</span></span></span></h1>
+<p class="intro">16 morceaux, dont 2 clips vidéo, 2 h 20 min en tout, du plus long au plus court. Un disque a seize anneaux de points : les graves près de l’étiquette, les aigus au bord. Les points grossissent avec le son. Cliquez dans l’onde pour changer d’endroit.</p>
+<p class="actions"><a class="bouton bouton-plein" id="btn-musique-page" href="../_site/musique.html" target="lecteurPascal">♫ Écouter en se promenant dans le site</a></p>
+</header>
+<p class="absentes-dit">Cette copie du site ne contient pas les musiques : les titres et les ondes sont là, mais le son est sur l’ordinateur de Pascal.</p>
+<section class="pistes" aria-label="Morceaux"><article class="piste revele" id="m-5cc24fa80a6d" data-son="5cc24fa80a6d" style="--c1:#bb2224;--c2:#b86d47">
+  <span class="disque"><canvas width="340" height="340" aria-hidden="true"></canvas><img src="../_site/vignettes/89da0f8.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Classic House Techo Hum</h2>
+    <p class="piste-meta">1:16:36, 183,8 Mo</p>
+    <div class="onde" data-pics="diknopplknoioijifuuuxsxnpsoufimtssttrpkpkjrooqqsqsrqrdfiknnmmlinjikopjmqrqnvsunpswvlsrjshusuo8fuuuvsriwwtzuuutjghjkpgpkjmojnlmkglijnsupfnskmsqfjmtmtylkrijpmmngkuqttvpxvikuusvruqosqrrrljpvxqlsqmpkekkxwwuolstmsnplndlkrujktjnxptorqkrqrqqqsqconponknkmnmnmlmmlkklkorstqrrststvkistvpuutprprrwvwsqttwrkorpqp" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="4596" aria-valuenow="0" aria-label="Position dans « Classic House Techo Hum »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « Classic House Techo Hum »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 1:16:36</span></div>
+  </div><audio src="../musique/Classic%20House%20Techo%20Hum.mp3" preload="none"></audio>
+</article><article class="piste revele" id="m-1856dfc5c81b" data-son="1856dfc5c81b" style="--c1:#f5d139;--c2:#03a274">
+  <span class="disque"><canvas width="340" height="340" aria-hidden="true"></canvas><img src="../_site/vignettes/e6e0eec.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="piste-corps">
+    <h2 class="piste-titre">A Symphony Without Time</h2>
+    <p class="piste-meta">7:59, 19,2 Mo</p>
+    <div class="onde" data-pics="6chfofhkfhgkikjlmkmllvigglkmnqmadbbfecfnnkkkmrgckwzpccghjnlegopoqoqopqopnqoqoggmpopnrqqpoa787c9eddmmmmnmmlnlmmmnmnfejnmnmmnigjdaibfhggcnqqopopooonomonolifnnmonnmnniagbfd9iffic5clqoomnmoooonolnmnmmmlkfjmkmonmmlljmkmklkiikmklklkkekmljkkgejildkikgefjifihkidckfhjklcgihhllidfhifkhieigejjjdacgicjhkhedf963" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="479" aria-valuenow="0" aria-label="Position dans « A Symphony Without Time »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « A Symphony Without Time »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 7:59</span></div>
+  </div><audio src="../musique/A%20Symphony%20Without%20Time.mp3" preload="none"></audio>
+</article><article class="piste revele" id="m-ce48f7b60337" data-son="ce48f7b60337" style="--c1:#f2c240;--c2:#cc923e">
+  <video src="../musique/Nous%20n%20etions%20pas%20des%20moutons%20Message%20aux%20jeunes%20generations.mp4" preload="none" poster="../_site/spectres/ce48f7b60337.webp" playsinline aria-label="Clip de « Nous n etions pas des moutons Message aux jeunes generations »"></video>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Nous n etions pas des moutons Message aux jeunes generations</h2>
+    <p class="piste-meta">Clip vidéo, 5:24, 30,9 Mo</p>
+    <div class="onde" data-pics="8aab99fdcd99afeaadcefeccfcc69fgdcbbabegghggggigghgfgfghfgigggghggihdedffdfbfdeddgijhiihiighbefjjjijjijihjiikjikjkkjlkjlkklkkkjkjb7aa99aba9988cdecdddedcgjjjiikgeec88allkmmlmllmkkmlllllnmnnmo984aa7cc99c9accbeea7fcac9b8elmonpqoqqnppoqposrrsqssrssk69ltrstrssrssf6gd9cddcad858vxvuwuuwuvqcitxzyyzxwuooqsl72" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="324" aria-valuenow="0" aria-label="Position dans « Nous n etions pas des moutons Message aux jeunes generations »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « Nous n etions pas des moutons Message aux jeunes generations »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 5:24</span></div>
+  </div>
+</article><article class="piste revele" id="m-39381aee790b" data-son="39381aee790b" style="--c1:#671911;--c2:#a66a4f">
+  <span class="disque"><canvas width="340" height="340" aria-hidden="true"></canvas><img src="../_site/vignettes/8642560.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="piste-corps">
+    <h2 class="piste-titre">A Generation Connecter</h2>
+    <p class="piste-meta">5:15, 12,6 Mo</p>
+    <div class="onde" data-pics="8358be978eaee8ddd79f96c88bbbbbcccdeccfghgifhfhfggefjijiiijikfdfknlllmklllkmklkkkljkjjebadddddcefiiijjifeddecfefgec9djmlmklkmmmlllllllkkkpkbc9gdddcfcgehdcbeeedglmmmnmlmlmmmmmmmmnmdi98d9ghdggjjffhkjjkkkkjkmoponnnoooponoohhnnpoopnoooojkciidefcgfqsrpnoooopononnmoooppoldi5cedmhgjlblimdah8lje5gznjeesywyvx" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="315" aria-valuenow="0" aria-label="Position dans « A Generation Connecter »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « A Generation Connecter »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 5:15</span></div>
+  </div><audio src="../musique/A%20Generation%20Connecter.mp3" preload="none"></audio>
+</article><article class="piste revele" id="m-1760a9b6715e" data-son="1760a9b6715e" style="--c1:#eed38c;--c2:#8c2143">
+  <span class="disque"><canvas width="340" height="340" aria-hidden="true"></canvas><img src="../_site/vignettes/11ece84.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Beast In My Head</h2>
+    <p class="piste-meta">4:47, 5,8 Mo</p>
+    <div class="onde" data-pics="9cbabecbcggihghgefdcccbcieefggefecefeefjgefffefiefdffehggfgedghfeghggillkkmmllomlmmmlmnmlmmmlmnnnmnnonponpqpqrrpoopoppqooooopppoooooppooonnooghhjnnnnnonnpqooponpqpnppoqrqpqqqsphisnfjtjffggiuvvvwxwvttttssrmeehiedhedhhfgjljjjiiimnlklmmorrsrqrrrtrqrssssrrqsrqqrrstrsqommonnooulshjgdbgoutssrssrqstuzzh610" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="287" aria-valuenow="0" aria-label="Position dans « Beast In My Head »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « Beast In My Head »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 4:47</span></div>
+  </div><audio src="../musique/Beast%20In%20My%20Head.mp3" preload="none"></audio>
+</article><article class="piste revele" id="m-62f9177b4bc1" data-son="62f9177b4bc1" style="--c1:#a40b28;--c2:#1c2e53">
+  <video src="../musique/Ahnae%20Renier%20Nos%20Racines.mp4" preload="none" poster="../_site/spectres/62f9177b4bc1.webp" playsinline aria-label="Clip de « Ahnae Renier Nos Racines »"></video>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Ahnae Renier Nos Racines</h2>
+    <p class="piste-meta">Clip vidéo, 4:24, 45 Mo</p>
+    <div class="onde" data-pics="0a777gca7dccbea77a56afjjijiiihgefefffgedfeddddfdeeeedeedeeeeceeffffeeffedefedfeeeghhfjjkjjkkkkkkllklkj867ikklmklllkklllj7elllkllmklmlllllmllllllmllmlmmlnllllkllkjlmkkkllllmmlgdhkjgfkhgfmjlonhkekihfjknmopqlllkkkmimooiljlmoqopqpqqqrqqqorpqqqb6aga9c89cd9bjidbffjfllgdkkcb65c539iwwwxvwwwwxwxuga5azyserb10" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="264" aria-valuenow="0" aria-label="Position dans « Ahnae Renier Nos Racines »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « Ahnae Renier Nos Racines »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 4:24</span></div>
+  </div>
+</article><article class="piste revele" id="m-4eb752eb1364" data-son="4eb752eb1364" style="--c1:#782234;--c2:#e1b04d">
+  <span class="disque"><canvas width="340" height="340" aria-hidden="true"></canvas><img src="../_site/vignettes/68c5982.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Squelette fond instrumental relaxant</h2>
+    <p class="piste-meta">4:14, 4,1 Mo</p>
+    <div class="onde" data-pics="2689adeegdeeefkolonloloklokpmmolojmnlphkigkhighhkjhjiehihihmmqnmqnrnopnomsolrlponilrmppoqnqnnrmqnnrnqnoonokmkkmlnkmmklkmjkmjmiklkmknkjmjnmnlkjjlkjliljnkjnijhiklkrqtquqsssxsxsqxmxrturxrwusytytuxszskkgkmrgiiirruvsvrwrtvsvqqsovoruwwuwrvyuwswuuztxvuyuysxxwqjnjlnmmjlmommkkqljrtuyuywwyuysuvuqkkkkvokomova2" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="254" aria-valuenow="0" aria-label="Position dans « Squelette fond instrumental relaxant »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « Squelette fond instrumental relaxant »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 4:14</span></div>
+  </div><audio src="../musique/Squelette%20fond%20instrumental%20relaxant.mp3" preload="none"></audio>
+</article><article class="piste revele" id="m-7507bd9f0f8a" data-son="7507bd9f0f8a" style="--c1:#ab5e58;--c2:#a6b369">
+  <span class="disque"><canvas width="340" height="340" aria-hidden="true"></canvas><img src="../_site/vignettes/aeef18a.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="piste-corps">
+    <h2 class="piste-titre">N Adagio for Strings</h2>
+    <p class="piste-meta">4:08, 5,2 Mo</p>
+    <div class="onde" data-pics="a889877cb999ab9ckfcbghikmdhibfifggddfibfgfidbacfhfdegdggffgidhieiiiejzumhgfffedcdejheffggghjljlhjjkikijijjkkllkllnpuedcbcbbbacbabaaaacdcciljiijljiijjjijlkklkkljmmnmmklkjjklkmqrlllllkjnsqqqonmmmmmmnnmnnnnmnnooonononnooooooooonnnomnqqpqppoooooooopooooooppooqpqqqqqqrrqqqpqqqrmjhjedcfabbfce9bddgd9bjda77" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="248" aria-valuenow="0" aria-label="Position dans « N Adagio for Strings »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « N Adagio for Strings »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 4:08</span></div>
+  </div><audio src="../musique/N%20Adagio%20for%20Strings.mp3" preload="none"></audio>
+</article><article class="piste revele" id="m-49f01676e34d" data-son="49f01676e34d" style="--c1:#020a89;--c2:#5c405a">
+  <span class="disque"><canvas width="340" height="340" aria-hidden="true"></canvas><img src="../_site/vignettes/ffb7593.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="piste-corps">
+    <h2 class="piste-titre">B Pour certain je suis une connace</h2>
+    <p class="piste-meta">4:07, 9,9 Mo</p>
+    <div class="onde" data-pics="46998997863624438768abbccfccdffgdeedffdffekkgiggjggjgilhjhhkjjfba999cfgoqonsprppsqrsrrqrsopqnknsvtturtsrtsic89ahsppqpqpoqopqoppnpooqiffoqqrqqurr5c9dhlvvvuuttutsttvvtuttuttqiuqqppoiegfddhgheiffjlikih6gd8cdheafef9dccbaacmph98jjikknrrqqrqqrpqrqsrsssstsrqkwvuwuvvuutur9ad987a9pyxzxyxuwwvwwwwwxvvuutrg6511" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="247" aria-valuenow="0" aria-label="Position dans « B Pour certain je suis une connace »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « B Pour certain je suis une connace »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 4:07</span></div>
+  </div><audio src="../musique/B%20Pour%20certain%20je%20suis%20une%20connace.mp3" preload="none"></audio>
+</article><article class="piste revele" id="m-562e3b0837d1" data-son="562e3b0837d1" style="--c1:#5c2136;--c2:#51a3a8">
+  <span class="disque"><canvas width="340" height="340" aria-hidden="true"></canvas><img src="../_site/vignettes/0af3b40.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Pour que tu m&#x27;aimes encore</h2>
+    <p class="piste-meta">3:59, 4,5 Mo</p>
+    <div class="onde" data-pics="1cfj98dgejcfkklfdcihdflpnlgkkkllklhceiegggeeeb54dehf667hguqosrurmtssurqrsunpqqrqoqqsqoqrkqppqpppprqrojeilfhlklijkonljkmjihmororoorpqpprmnrrtuttrsoejliegijkpuprtsvtrstuuttturstsuvtuwwvsuvsrsuutusuvtrusutptsvwuuuuupuuutsvvtuutvtqtsttttuwttuutuutusuutusuusuuuttuvutsuttutuvuutuuuustwvssuuwrlm87cgozztne3" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="239" aria-valuenow="0" aria-label="Position dans « Pour que tu m&#x27;aimes encore »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « Pour que tu m&#x27;aimes encore »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 3:59</span></div>
+  </div><audio src="../musique/Pour%20que%20tu%20m%27aimes%20encore.mp3" preload="none"></audio>
+</article><article class="piste revele" id="m-1bb7e63d1724" data-son="1bb7e63d1724" style="--c1:#612611;--c2:#ac9280">
+  <span class="disque"><canvas width="340" height="340" aria-hidden="true"></canvas><img src="../_site/vignettes/a3dfad2.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="piste-corps">
+    <h2 class="piste-titre">My Life My Rules - Official Video</h2>
+    <p class="piste-meta">3:59, 3,8 Mo</p>
+    <div class="onde" data-pics="ffgfgefigggijiiihgiihhjnkhihgfmrtrrtsqssqrsqqspqoghiffnsrtsqssqqsqqsrqsppgfghggpqpqsqqsqqsqprpqrrmkhiggoqtqpsqosrqssqssqrphhgggnssurstsrssrssrrtrqiihiiktsrttsttssusswstusmjjkkflppmornnunnuopupotnmqomqruuwuvyuuwuuxuuvvtuklllkmvutwuuvutuvtmijkkkklkkklswvuwwwvxvvxukkliiquvvtxuwwzwwzxwwxwwllkllmnsuyupt6" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="239" aria-valuenow="0" aria-label="Position dans « My Life My Rules - Official Video »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « My Life My Rules - Official Video »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 3:59</span></div>
+  </div><audio src="../musique/My%20Life%20My%20Rules%20-%20Official%20Video.mp3" preload="none"></audio>
+</article><article class="piste revele" id="m-905f33db10df" data-son="905f33db10df" style="--c1:#b9755e;--c2:#592a40">
+  <span class="disque"><canvas width="340" height="340" aria-hidden="true"></canvas><img src="../_site/vignettes/fc76f51.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="piste-corps">
+    <h2 class="piste-titre">barbados Version Fr cool</h2>
+    <p class="piste-meta">3:40, 3,5 Mo</p>
+    <div class="onde" data-pics="016f85ac655fb55gf53gggiefcfdfdbecbedbbhnhfnpffpgnffpohhognhgijifgfkgjggi6girmttlqhwqsltsluourqossntisrrqrumu7ackqmtkrmrqjrkukrhpqjplqssmqqnskqssnomjllsnssnrjsssnstpwrutqpruptjrsosrvos69bhqjrlokopfsirlolooisknqnpmqgqlopmnlpiibe5dcfadfd5ehinijpmnlinmqjnolmgprqnqruwrvovutywzuxnuvqmbjkofcfih76gd94210000" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="220" aria-valuenow="0" aria-label="Position dans « barbados Version Fr cool »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « barbados Version Fr cool »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 3:40</span></div>
+  </div><audio src="../musique/barbados%20Version%20Fr%20cool.mp3" preload="none"></audio>
+</article><article class="piste revele" id="m-35722ae63f7f" data-son="35722ae63f7f" style="--c1:#020817;--c2:#131d41">
+  <span class="disque"><canvas width="340" height="340" aria-hidden="true"></canvas><img src="../_site/vignettes/9a27a2a.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Yuliet Version Full</h2>
+    <p class="piste-meta">3:37, 3,5 Mo</p>
+    <div class="onde" data-pics="8b989a999a99bccbccbccbdbcdfcdddcbfklklmkkjkljjjiliihjh99a9aajllmmllklmkjklmkkjklfcbccdcijkljkjkljkjklijjjlkfdcdaackmlkjklljklmnllllommfddbdcerpmonopnnmnomnmnpmnmfddddekonnoqopnoqpooopronoodceddckkkkrmmklrolmmpolmmppjjjknlnqrtrssrusqrstssrqstnghihgirrutrsuuurrrsqeeeggggggfgggtywvuvzvutuwvuffggdetsurq" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="217" aria-valuenow="0" aria-label="Position dans « Yuliet Version Full »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « Yuliet Version Full »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 3:37</span></div>
+  </div><audio src="../musique/Yuliet%20Version%20Full.mp3" preload="none"></audio>
+</article><article class="piste revele" id="m-742a2c652a2e" data-son="742a2c652a2e" style="--c1:#482c3b;--c2:#c6a58f">
+  <span class="disque"><canvas width="340" height="340" aria-hidden="true"></canvas><img src="../_site/vignettes/0239b8b.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Cicatrice d&#x27;or</h2>
+    <p class="piste-meta">3:12, 7,7 Mo</p>
+    <div class="onde" data-pics="016em756bce945a93agsuonrvosxtnpwtkmonlklnooomljkopnqlkmoononkkgekpqoonqqqqonnnrnmummnjhegccgtprmstrrssruutqosstuxtortsvwttpocdgsuogtslqwtiovtptttsqtrutsrqrsrsutllrnefjlmiknptxutxvuyxusouvuuwvqrwvwxwvpsutjrsupuutqrtoqzvprwunowuqmqmporonwkkyuhjkyurpwuuxwuouwvxzutowwvsywuuyvuxwusvvwuwvwtwuvwuvtswwuqm92" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="192" aria-valuenow="0" aria-label="Position dans « Cicatrice d&#x27;or »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « Cicatrice d&#x27;or »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 3:12</span></div>
+  </div><audio src="../musique/Cicatrice%20d%27or.mp3" preload="none"></audio>
+</article><article class="piste revele" id="m-0863e817a7cd" data-son="0863e817a7cd" style="--c1:#45392b;--c2:#5a6a52">
+  <span class="disque"><canvas width="340" height="340" aria-hidden="true"></canvas><img src="../_site/vignettes/a07f6a7.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="piste-corps">
+    <h2 class="piste-titre">A les mots</h2>
+    <p class="piste-meta">2:53, 3,4 Mo</p>
+    <div class="onde" data-pics="6fckkb97egqhc97edojgdcldpeb9idftlpgejhumrhiipnjrg94b796822c7gggknspoqrjitqololmqopnnmqpmpqotsnlqoonrqooqooqlqlogmeg3eeekmlmjngnonmnjhmkljmijnmojrhi94445268acmnssllonmnprloploqkqlphltmnlrsvplnknlnomnkokojimnflkaa6b97qromrkovuroqjqqormrff767rrtusostnnxzwsvpowsuqtlorfb689olktjrksomwxnquqtmukkwldadeqpf6" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="173" aria-valuenow="0" aria-label="Position dans « A les mots »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « A les mots »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 2:53</span></div>
+  </div><audio src="../musique/A%20les%20mots.mp3" preload="none"></audio>
+</article><article class="piste revele" id="m-7edc3e6f5aeb" data-son="7edc3e6f5aeb" style="--c1:#0d070d;--c2:#728d95">
+  <span class="disque"><canvas width="340" height="340" aria-hidden="true"></canvas><img src="../_site/vignettes/0c0dce6.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Ça m&#x27;apprendra</h2>
+    <p class="piste-meta">2:29, 6 Mo</p>
+    <div class="onde" data-pics="55599722b973336a66772234aaefc8debe9dcaahdedghgeeffegfcffeddc8748coolcdniocerokcdnqnonca988a6acniihegiiikrnkhgpqnnprnkfd6342mkedcneeccmedccbmccjljjkokjkjpjiiiecc99acorqpoqlpllqonnmpspsqd9b8a8786635abaa9abrnnnnqqpoqqnlkieeghpnolnqnroorqonneeefcaa75775776785565468xyxxyyyyzzwwvwrcded86666666656665344110" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="149" aria-valuenow="0" aria-label="Position dans « Ça m&#x27;apprendra »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « Ça m&#x27;apprendra »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 2:29</span></div>
+  </div><audio src="../musique/%C3%87a%20m%27apprendra.mp3" preload="none"></audio>
+</article></section>
+</main>
+<footer class="ruban" aria-label="Toutes les images"></footer>
+</body>
+</html>

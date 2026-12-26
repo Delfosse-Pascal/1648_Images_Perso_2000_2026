@@ -4,8 +4,8 @@ r"""Entretoile : générateur du site de 1648_Images_Perso_2000_2026. Thème Gal
 Relance (depuis n'importe où) :  python _site\generer.py            (tout, inscription comprise)
                                   python _site\generer.py --sans-inscription
 Lit   : toutes les images du dossier (images.py les mesure, et garde le résultat dans cache/). Aucun original n'est modifié.
-Écrit : index.html, pages/*.html (une galerie de 50 images par page et par dossier, la presse, le numéroteur),
-        _site/ambiances.js, donnees.js, site.json, README.md, puis contrôle le contraste (échec = code de sortie 1) et inscrit le site.
+Écrit : index.html, pages/*.html (une galerie de 50 images par page et par dossier, la presse, le numéroteur, la salle d'écoute),
+        _site/musique.html, spectres/*.js, ambiances.js, donnees.js, site.json, README.md, puis contrôle le contraste (échec = code de sortie 1) et inscrit le site.
 Une image ajoutée dans un dossier apparaît partout à la génération suivante.
 """
 import bisect
@@ -54,11 +54,12 @@ PAR_PAGE = 50   # images par page de galerie ; même valeur dans site.js
 
 sys.path.insert(0, SITE)
 import images  # noqa: E402  (mesures, vignettes, atlas, paquets)
+import medias  # noqa: E402  (mesures des musiques : durée, onde, spectre)
 import themes  # noqa: E402  (les 36 thèmes du catalogue)
 from couleurs import chroma, dist, hexa, hls, hx, lum, mix, oklab, oklch_rgb, ratio, vers_hls  # noqa: E402
 
-MODULES = {k: True for k in "galaxie curseur dock roue inondation lumiere aurore revelations decodage barre console allumage veille mur carte ruban du_jour garde_fou spectacle sons trame presse numeros visionneuse".split()}
-MODULES.update({k: False for k in "musique camera spectre onde narration atelier capteurs ia_locale hud inclinaison synesthesie".split()})
+MODULES = {k: True for k in "galaxie curseur dock roue inondation lumiere aurore revelations decodage barre console allumage veille mur carte ruban du_jour garde_fou spectacle sons trame presse numeros visionneuse musique spectre onde".split()}
+MODULES.update({k: False for k in "camera narration atelier capteurs ia_locale hud inclinaison synesthesie".split()})
 NB_GRAINES = 8
 PAUSE = {"accueil": 75, "pages": 180}   # secondes sans action avant l'écran de pause ; plus long là où on lit
 
@@ -136,6 +137,29 @@ def lire_collection():
         c["l"].append(m)
     assert sum(len(c["l"]) for c in cats) == len(M)
     return M, cats, autres
+
+
+def lire_musiques(M):
+    """Les morceaux du dossier musique, du plus long au plus court ; chacun a pour étiquette une peinture de Image_En_Rond."""
+    src, an = medias.recenser(), medias.lire_json("analyses.json", {})
+    if set(src) != set(an):
+        subprocess.run([sys.executable, os.path.join(SITE, "medias.py")], check=True)
+        an = medias.lire_json("analyses.json", {})
+    l = sorted(({"id": k, "titre": os.path.splitext(os.path.basename(s["rel"]))[0], "rel": s["rel"], "poids": s["poids"], "clip": s["rel"].lower().endswith(".mp4"), **an[k]} for k, s in src.items() if k in an), key=lambda m: -m["duree"])
+    ronds = sorted((m for m in M if m["dos"] == "Image_En_Rond" and m["w"] == m["h"] >= 700), key=lambda m: -sum(chroma(hx(c)) for c in m["c"]))   # les peintures rondes et assez grandes, les plus vives d'abord, pas les petits portraits
+    for k, m in enumerate(l):
+        m["rond"] = ronds[k % len(ronds)]
+        m["c"] = m["rond"]["c"]
+    return l
+
+
+def mmss(s):
+    """Même règle que S.mmss."""
+    s = math.floor(s + 0.5)
+    return (f"{s // 3600}:{s % 3600 // 60:02d}" if s >= 3600 else str(s // 60)) + f":{s % 60:02d}"
+
+
+assert mmss(4596) == "1:16:36" and mmss(61.6) == "1:02"
 
 
 def chiffres(M):
@@ -271,39 +295,50 @@ def bouton_dock(ident, glyphe, lib, extra=""):
             f'<span class="glyphe">{glyphe}</span></span><span class="dock-lib">{lib}</span></button>')
 
 def dock(R):
-    """Barre de commandes fixée en haut ; ordre imposé (prompt §8-D) : Accueil, Police, Thèmes, puis Console, Hasard, Spectacle (aucun son ici, donc pas de Musique)."""
+    """Barre de commandes fixée en haut ; ordre imposé (prompt §8-D) : Accueil, Police, Thèmes, Musique, puis Console, Hasard, Spectacle."""
     b = [f'<a id="btn-accueil" class="dock-btn" href="{R}index.html" aria-label="Accueil"><span class="dock-ico" aria-hidden="true"><span class="glyphe">⌂</span></span><span class="dock-lib">Accueil</span></a>',
          '<button id="btn-police" class="dock-btn" type="button" aria-label="Calligraphie\u00a0: changer de police"><span class="dock-ico" aria-hidden="true"><span class="glyphe glyphe-police">Aa</span></span><span class="dock-lib">Calligraphie</span></button>',
          bouton_dock("btn-ambiances", "◐", "Thèmes", ' aria-haspopup="dialog" aria-expanded="false" aria-label="Thèmes : ouvrir la roue des thèmes"'),
+         '<button id="btn-musique" class="dock-btn" type="button" aria-label="Musique : ouvrir le lecteur en fenêtre"><span class="dock-ico" aria-hidden="true"><i class="eq"><b></b><b></b><b></b></i><span class="glyphe">♫</span></span><span class="dock-lib">Musique</span></button>',
          bouton_dock("btn-console", "⌘", "Console", ' aria-haspopup="dialog" aria-expanded="false" aria-label="Console de bord (Ctrl+K)" aria-keyshortcuts="Control+K /"'),
          bouton_dock("btn-hasard", "⚄", "Hasard", ' aria-label="Une image au hasard"'),
          bouton_dock("btn-spectacle", "✺", "Spectacle", ' aria-haspopup="dialog" aria-label="Spectacle : les images en plein écran"')]
     return '<div class="dock" role="toolbar" aria-label="Outils du site">\n  ' + "\n  ".join(b) + "\n</div>"
 
 
-def page(titre, desc, R, corps, attrs="", classe="", modules=()):
+def page(titre, desc, R, corps, attrs="", classe="", modules=(), feuilles=(), lecteur=False):
     B = ("../" if R else "") + MONTEE
     corps = re.sub(r" ([:;?!»%])(?=[\s<.,\"])", "\u00a0\\1", corps).replace("« ", "«\u00a0").replace(" · ", " ·\u00a0")   # jamais de signe orphelin en bout de ligne
     css = f'\n<link rel="stylesheet" href="{R}_site/pieces.css">'
-    css += "".join(f"\n<link rel=\"stylesheet\" href=\"{R}_site/{m}.css\">" for m in modules)
+    css += "".join(f"\n<link rel=\"stylesheet\" href=\"{R}_site/{m}.css\">" for m in (*feuilles, *modules))
     tete = f"""<!DOCTYPE html>
-<html lang="fr" data-racine="{R}" data-bureau="{B}"{attrs}>
+<html lang="fr" data-racine="{R}" data-bureau="{B}"{attrs}{" data-lecteur" if lecteur else ""}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(titre)}</title>
 <meta name="description" content="{E(desc)}">
-{EXT}
+{"" if lecteur else EXT}
 <!-- Nos fichiers APRÈS les externes : ils ont le dernier mot. capacites.js et ambiances.js sont synchrones (radar, anti-flash) -->
 <script src="{R}_site/capacites.js"></script>
 <script src="{R}_site/ambiances.js"></script>
 <link rel="stylesheet" href="{R}_site/site.css">{css}
-<script src="{B}11111111/_Bibliotheque_Sites/sites.js" defer></script>
+{"" if lecteur else f'<script src="{B}11111111/_Bibliotheque_Sites/sites.js" defer></script>'}
 <script src="{R}_site/donnees.js" defer></script>
 <script src="{R}_site/site.js" defer></script>"""
     js = "".join(f'\n<script src="{R}_site/{m}.js" defer></script>' for m in modules)
+    if lecteur:   # fenêtre de 420 px : ni barre, ni menus, ni moteur de lumière
+        return tete + f"""
+<script src="{R}_site/musique.js" defer></script>
+</head>
+<body class="{classe}">
+{corps}
+</body>
+</html>
+"""
     return tete + f"""
 <script src="{R}_site/effets.js" defer></script>
+<script src="{R}_site/musique.js" defer></script>
 <script src="{R}_site/lumiere.js" defer></script>{js}
 </head>
 <body class="{classe}">
@@ -416,7 +451,7 @@ def planche(c, R=""):
             f'<p class="dossier-phrase">{c["phrase"]}</p><a class="bouton" href="{R}pages/{adresse(c)}">{"Voir la vidéo" if len(c["l"]) == 1 else f"Voir les {len(c['l'])} images<span class=\"visuellement-cache\"> du dossier {E(c['nom'])}</span>"}</a></div><ul class="planche">{l}</ul></li>')
 
 
-def page_accueil(M, cats, autres):
+def page_accueil(M, cats, autres, mus):
     dos, vid = sum(1 for c in cats if c["dossier"]), sum(m["video"] for m in M)
     n, anim = len(M) - vid, sum(m["n"] > 1 and not m["video"] for m in M)
     aut = "".join(f'<li><a class="mini" href="{quote(a)}">{E(a)}</a></li>' for a in autres if not os.path.basename(a).startswith("."))
@@ -442,7 +477,7 @@ def page_accueil(M, cats, autres):
   <div class="presentation-corps">
     <p class="intro">Pascal Delfosse a gardé ces fichiers en construisant ses sites, dont Les toiles de Pascal\u00a0: des boutons, des bannières, des logos, des smileys, des chiffres à numéroter. Beaucoup viennent du Web des années 2000, quand une page se décorait à la main.</p>
     <p class="intro">Une toile, c’est un tableau, le tissu tendu d’un cadre de sérigraphie, et le Web. L’<strong>entretoile</strong> est la barre qui tient le châssis. La <strong>trame</strong> est la grille de points qui fait l’image, la <strong>racle</strong> est la lame qui pousse l’encre.</p>
-    <p class="intro">La barre du haut change la police et les couleurs, ouvre une image au hasard ou lance le spectacle. <kbd>Ctrl</kbd> <kbd>K</kbd> cherche partout\u00a0: un nom, une couleur, un dossier. Les images sont montrées telles qu’elles étaient, avec leurs noms d’origine.</p>
+    <p class="intro">La barre du haut change la police et les couleurs, met de la musique, ouvre une image au hasard ou lance le spectacle. <kbd>Ctrl</kbd> <kbd>K</kbd> cherche partout\u00a0: un nom, une couleur, un dossier. Les images sont montrées telles qu’elles étaient, avec leurs noms d’origine.</p>
   </div>
 </section>
 
@@ -452,10 +487,11 @@ def page_accueil(M, cats, autres):
 </section>
 
 <section class="salles revele" aria-labelledby="t-salles">
-  <h2 id="t-salles" class="titre-section">Deux outils</h2>
+  <h2 id="t-salles" class="titre-section">Deux outils et de la musique</h2>
   <ul class="salles-liste">
     <li><a class="salle" href="pages/presse.html"><b>La presse</b><span>Une image de la collection, ou la vôtre, est séparée en deux à quatre encres. Vous tirez la racle, vous changez les couleurs, vous enregistrez l’épreuve en PNG.</span></a></li>
     <li><a class="salle" href="pages/numeros.html"><b>Le numéroteur</b><span>Écrivez un nombre, une date ou l’heure avec les chiffres décorés de la collection\u00a0: {len(SERIES)} séries, dont plusieurs animées.</span></a></li>
+    <li><a class="salle" href="pages/ecoute.html"><b>La salle d’écoute</b><span>{pluriel(len(mus), "morceau", "morceaux")}, {duree_fr(sum(m["duree"] for m in mus))} en tout. Chaque disque est imprimé en points, et les points grossissent avec le son.</span></a></li>
   </ul>
 </section>
 
@@ -583,6 +619,79 @@ def page_numeros(M, C):
     ecrire(os.path.join(PAGES, "numeros.html"), page("Le numéroteur · Entretoile", f"Écrire un nombre, une date ou l’heure avec {len(C)} séries de chiffres décorés, puis l’enregistrer en PNG ou copier le HTML.", R, corps, ' data-page="numeros"', classe="page-outil", modules=("numeros",)))
 
 
+# ------------------------------------------------------------------------------------------------ salle d'écoute, lecteur
+def piste(m, R):
+    pics, t = "".join("0123456789abcdefghijklmnopqrstuvwxyz"[min(35, round(x * 35))] for x in m["pics"]), E(m["titre"])
+    son = f'src="{R}{quote(m["rel"])}" preload="none"'
+    vue_ = f'<video {son} poster="{R}_site/spectres/{m["id"]}.webp" playsinline aria-label="Clip de « {t} »"></video>' if m["clip"] else f'<span class="disque"><canvas width="340" height="340" aria-hidden="true"></canvas><img src="{E(vue(m["rond"], R))}" alt="" loading="lazy" decoding="async"></span>'
+    return f"""<article class="piste revele" id="m-{m["id"]}" data-son="{m["id"]}" style="--c1:{m["c"][0]};--c2:{m["c"][1]}">
+  {vue_}
+  <div class="piste-corps">
+    <h2 class="piste-titre">{t}</h2>
+    <p class="piste-meta">{"Clip vidéo, " if m["clip"] else ""}{mmss(m["duree"])}, {poids_fr(m["poids"])}</p>
+    <div class="onde" data-pics="{pics}" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="{round(m["duree"])}" aria-valuenow="0" aria-label="Position dans « {t} »"></div>
+    <div class="piste-commandes"><button type="button" class="piste-jouer" data-curseur="▶ Écouter" aria-label="Écouter « {t} »" disabled><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / {mmss(m["duree"])}</span></div>
+  </div>{"" if m["clip"] else f"<audio {son}></audio>"}
+</article>"""
+
+
+def page_ecoute(mus):
+    R, clips = "../", sum(m["clip"] for m in mus)
+    corps = f"""<main id="contenu">
+{fil(R, ("La salle d’écoute", None))}
+<header class="pages-tete">
+{titre_cinetique("La salle d’écoute")}
+<p class="intro">{pluriel(len(mus), "morceau", "morceaux")}{f", dont {pluriel(clips, 'clip')} vidéo" if clips else ""}, {duree_fr(sum(m["duree"] for m in mus))} en tout, du plus long au plus court. Un disque a seize anneaux de points\u00a0: les graves près de l’étiquette, les aigus au bord. Les points grossissent avec le son. Cliquez dans l’onde pour changer d’endroit.</p>
+<p class="actions"><a class="bouton bouton-plein" id="btn-musique-page" href="{R}_site/musique.html" target="lecteurPascal">♫ Écouter en se promenant dans le site</a></p>
+</header>
+<p class="absentes-dit">Cette copie du site ne contient pas les musiques\u00a0: les titres et les ondes sont là, mais le son est sur l’ordinateur de Pascal.</p>
+<section class="pistes" aria-label="Morceaux">{"".join(piste(m, R) for m in mus)}</section>
+</main>"""
+    ecrire(os.path.join(PAGES, "ecoute.html"), page("La salle d’écoute · Entretoile", f"{pluriel(len(mus), 'morceau', 'morceaux')} à écouter, avec leur onde et leur spectre mesurés.", R, corps, ' data-page="ecoute"', classe="page-outil", feuilles=("musique",)))
+
+
+def lecteur(mus):
+    pl = [{"t": m["titre"], "s": "../" + quote(m["rel"]), "o": round(m["duree"], 2), "z": mmss(m["duree"]), "pics": [round(v, 2) for v in m["pics"][::2]], "g": m["c"], "sp": m["id"], "v": vue(m["rond"], "../")} for m in mus]
+    corps = f"""<main class="lecteur platine" aria-label="Lecteur de musique">
+  <h1 class="platine-titre">♫ La salle d’écoute</h1>
+  <div class="platine-scene" aria-hidden="true">
+    <svg class="platine-onde" viewBox="-160 -160 320 320"><g id="onde-anneau"></g><circle class="platine-progres" r="152" pathLength="1000"></circle></svg>
+    <div class="platine-disque"><canvas id="platine-figure" width="340" height="340"></canvas><img alt="" hidden></div>
+  </div>
+  <p id="titre-piste" class="titre-piste" aria-live="polite">…</p>
+  <div class="temps"><span id="temps-ecoule">0:00</span><input id="progression" type="range" min="0" max="1000" value="0" aria-label="Position dans le morceau"><span id="temps-total">0:00</span></div>
+  <div class="commandes">
+    <button type="button" id="btn-alea" aria-pressed="false" aria-label="Aléatoire">⤮</button>
+    <button type="button" id="btn-prec" aria-label="Précédent">⏮&#xFE0E;</button>
+    <button type="button" id="btn-lecture" class="btn-lecture" aria-label="Lecture">▶&#xFE0E;</button>
+    <button type="button" id="btn-suiv" aria-label="Suivant">⏭&#xFE0E;</button>
+    <button type="button" id="btn-repet" aria-pressed="false" aria-label="Répéter la liste">↻</button>
+  </div>
+  <label class="volume">Volume <input id="volume" type="range" min="0" max="1" step="0.01" value="1"><span id="volume-val">100 %</span></label>
+  <p id="vide" hidden>Aucune musique dans ce dossier.</p>
+  <ol id="liste" class="liste-pistes"></ol>
+  <audio id="audio" preload="metadata"></audio>
+</main>
+<script>window.PLAYLIST = {json.dumps(pl, ensure_ascii=False).replace("</", "<\\/")};</script>
+<script src="lecteur.js" defer></script>
+<script src="platine.js" defer></script>"""
+    ecrire(os.path.join(SITE, "musique.html"), page("♫ La salle d’écoute · Entretoile", "Lecteur de musique en fenêtre.", "../", corps, classe="page-lecteur", feuilles=("musique",), lecteur=True))
+
+
+def spectres(mus):
+    """Un fichier par morceau, chargé au premier ▶, et l'affiche de chaque clip. Restent sur l'ordinateur, comme les musiques."""
+    dos, attendus = os.path.join(SITE, "spectres"), {m["id"] + e for m in mus for e in ((".js", ".webp") if m["clip"] else (".js",))}
+    os.makedirs(dos, exist_ok=True)
+    for m in mus:
+        with open(os.path.join(SITE, "cache", "spectres", m["id"] + ".b64"), encoding="ascii") as f:
+            ecrire(os.path.join(dos, m["id"] + ".js"), f'(window.SPECTRES=window.SPECTRES||{{}})["{m["id"]}"]={{i:{m["ips"]},d:"{f.read()}"}};\n')
+        affiche = os.path.join(dos, m["id"] + ".webp")
+        if m["clip"] and not os.path.isfile(affiche):
+            subprocess.run([medias.FFMPEG, "-v", "error", "-ss", str(m["duree"] / 10), "-i", os.path.join(RACINE, m["rel"]), "-frames:v", "1", "-vf", "scale=-2:680", affiche], check=True)
+    for f in set(os.listdir(dos)) - attendus:
+        os.remove(os.path.join(dos, f))
+
+
 # ------------------------------------------------------------------------------------------------ données JS
 POLICES = [["Calligraphie", "'Segoe Script','Brush Script MT',cursive"], ["Segoe UI", "'Segoe UI',system-ui,sans-serif"], ["Georgia", "Georgia,'Times New Roman',serif"],
            ["Palatino", "'Palatino Linotype','Book Antiqua',Palatino,serif"], ["Cambria", "Cambria,Georgia,serif"], ["Trebuchet", "'Trebuchet MS',sans-serif"],
@@ -621,7 +730,7 @@ AMBIANCE_JS = r"""(function () {
 """
 
 
-def donnees(M, cats, C, grs, pals, ambs):
+def donnees(M, cats, C, grs, pals, ambs, mus):
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     themes_ = {k: {"n": v["n"], "g": v["g"], "p": v["f"], "j": v["a"]["jour"], "s": v["a"]["nuit"]} for k, v in pals.items()}
     themes_.update({k: {**g, "j": ambs[k]["jour"], "s": ambs[k]["nuit"]} for k, g in grs.items()})
@@ -634,18 +743,20 @@ window.POLICES = {j(POLICES)};
     sous = [""] + sorted({m["sous"] for m in M} - {""})
     lignes = [[m["id"], m["cat"], sous.index(m["sous"]), m["fic"], m["w"], m["h"], m["n"], m["ms"], m["o"], *(c[1:] for c in m["c"]), m["teinte"],
                m["alpha"] + 2 * m["clair"] + 4 * m["vig"] + 8 * m["lourde"] + 16 * m["video"], round(m["x"], 3), round(m["y"], 3), m["vois"]] for m in M]
+    bandes = lambda m: [round(math.sqrt(b / max(m["bandes"])), 2) for b in m["bandes"]]   # racine : les bandes faibles restent visibles
     js = f"""/* Généré par generer.py : toute la collection. Une ligne = identifiant, dossier, sous-dossier, fichier, largeur, hauteur, vues, durée d'une boucle (ms), poids en octets, trois couleurs, famille de couleur, drapeaux (1 transparente, 2 vitre claire, 4 vignette, 8 lourde, 16 vidéo), place sur la carte de ressemblance, six voisines. */
 window.IMAGES = {j(lignes)};
 window.DOSSIERS = {j([[c["slug"], c["dossier"], c["phrase"], c["mots"]] for c in cats])};
 window.SOUS = {j(sous)};
 window.TEINTES = {j(images.FAMILLES)};
 window.CHIFFRES = {j(C)};
+window.MUSIQUES = {j([[m["id"], m["titre"], round(m["duree"], 2), *m["c"], bandes(m)] for m in mus])};
 window.MODULES = {j(MODULES)};
 window.PAUSE = {j(PAUSE)};
 """
     ecrire(os.path.join(SITE, "donnees.js"), js)
-    ecrire(os.path.join(SITE, "site.json"), json.dumps({"id": ID, "titre": f"Entretoile · {nombre(sum(not m['video'] for m in M), 0)} images et une vidéo", "date": AUJOURDHUI, "palette": PALETTE,
-                                                        "medias": len(M), "types": ["image", "vidéo"], "apercu": "_site/apercu.jpg", "curseur": CURSEUR}, ensure_ascii=False, indent=1))
+    ecrire(os.path.join(SITE, "site.json"), json.dumps({"id": ID, "titre": f"Entretoile · {nombre(sum(not m['video'] for m in M), 0)} images, une vidéo et {pluriel(len(mus), 'morceau', 'morceaux')}", "date": AUJOURDHUI, "palette": PALETTE,
+                                                        "medias": len(M) + len(mus), "types": ["image", "vidéo", "musique"], "apercu": "_site/apercu.jpg", "curseur": CURSEUR}, ensure_ascii=False, indent=1))
     return len(js.encode("utf-8"))
 
 
@@ -664,6 +775,7 @@ def controle(ambs):
             lignes.append((gid, mode, m))
     voile = hexa(mix((255, 255, 255), hx(NUIT), 0.88))   # nuit semi-opaque posée sur le blanc le plus fort
     fixes = [("Accueil pastels / encre #1f1020", ["#fbc2eb", "#a6c1ee", "#d4fc79", "#ffecd2", "#89f7fe", "#e0c3fc", "#ffd56b"], "#1f1020", 4.5),
+             ("Musique miel / brun #2a1410", ["#f6c3cf", "#f3d9a0", "#f0cd72"], "#2a1410", 4.5),
              (f"Dock, messages, allumage : blanc {BLANC} sur nuit {NUIT} et soir {SOIR}", [NUIT, SOIR], BLANC, 4.5),
              (f"Étiquette du curseur, plaque du spectacle : {NUIT} sur {BLANC}", [BLANC], NUIT, 4.5),
              (f"Rouge clair {FLAMME} sur {NUIT} et {SOIR}, et l'inverse", [NUIT, SOIR], FLAMME, 4.5),
@@ -764,26 +876,28 @@ def apercu():
 
 
 # ------------------------------------------------------------------------------------------------ README
-def lisezmoi(M, cats, C, autres):
+def lisezmoi(M, cats, C, autres, mus):
     n, anim = len(M), sum(m["n"] > 1 and not m["video"] for m in M)
     dos = [c for c in cats if c["dossier"]]
     ecrire(os.path.join(RACINE, "README.md"), f"""# {ID} : « Entretoile »
 
-{nombre(n - 1, 0)} images rangées en {len(dos)} dossiers, et une vidéo à part : des boutons, des bannières, des logos, des smileys, des chiffres à numéroter. Pascal Delfosse les a gardées en construisant ses sites. {anim} images sont animées.
+{nombre(n - 1, 0)} images rangées en {len(dos)} dossiers, et une vidéo à part : des boutons, des bannières, des logos, des smileys, des chiffres à numéroter. Pascal Delfosse les a gardées en construisant ses sites. {anim} images sont animées. Un dossier `musique` contient aussi {pluriel(len(mus), 'morceau', 'morceaux')}.
 
 Dans un atelier de sérigraphie, une image est faite de points. Ici, chaque point est une image.
 
 Le site est statique : du HTML, du CSS et du JavaScript, sans serveur ni installation. Il s'ouvre d'un double-clic sur `index.html`.
 
-## Les images ne sont pas dans ce dépôt
+## Les images et les musiques ne sont pas dans ce dépôt
 
-Le dépôt ne contient que les fichiers texte. Un clone affiche les pages, les textes, les noms, les couleurs mesurées et les outils, mais pas les images : chaque case montre à la place les deux couleurs principales de l'image absente, et la page le dit. La grande trame marche avec des points de couleur ; la presse marche avec votre propre image.
+Le dépôt ne contient que les fichiers texte. Un clone affiche les pages, les textes, les noms, les couleurs mesurées et les outils, mais ni les images ni les musiques : chaque case montre à la place les deux couleurs principales de l'image absente, et la page le dit. La grande trame marche avec des points de couleur ; la presse marche avec votre propre image.
 
 Le dossier local contient en plus :
 
 | Dossier local | Contenu |
 |---|---|
 | les {len(dos)} dossiers d'images et la vidéo | {nombre(n, 0)} fichiers différents, {poids_fr(sum(m["o"] for m in M))} |
+| `musique/` | {len(mus)} morceaux différents, {poids_fr(sum(m["poids"] for m in mus))}, {duree_fr(sum(m["duree"] for m in mus))} |
+| `_site/spectres/` | le spectre de chaque morceau (refait par `medias.py`) |
 | `_site/vignettes/`, `_site/paquets/`, `_site/atlas.js`, `_site/ruban.jpg` | les versions réduites (refaites par `images.py`) |
 | `_site/tests/` | le banc de test et le contrôle des liens |
 | `_site/cache/` | les mesures déjà faites |
@@ -796,24 +910,25 @@ Le dossier local contient en plus :
 - **La visionneuse** : l'image en grand, sa taille, son poids, ses couleurs à copier, ses voisines.
 - **La presse** (`pages/presse.html`) : une image séparée en deux à quatre encres tramées, à enregistrer en PNG.
 - **Le numéroteur** (`pages/numeros.html`) : un nombre écrit avec {len(C)} séries de chiffres décorés.
+- **La salle d'écoute** (`pages/ecoute.html`) : un disque par morceau, avec son onde et son spectre mesurés, et un lecteur en fenêtre qui continue de jouer pendant qu'on se promène.
 
 Vos images et vos textes ne sont envoyés nulle part. Le menu commun (scripts et styles) et l'icône du site viennent d'un autre serveur.
 
 ## La barre du haut et la console
 
-Six boutons toujours visibles : **Accueil**, **Calligraphie** (police du texte), **Thèmes**, **Console**, **Hasard** et **Spectacle**. Le thème de départ est *Galerie*. Le thème, la clarté et la police sont retenus d'une page à l'autre. `Ctrl+K` ouvre la console, qui cherche partout.
+Sept boutons toujours visibles : **Accueil**, **Calligraphie** (police du texte), **Thèmes**, **Musique** (le lecteur en fenêtre), **Console**, **Hasard** et **Spectacle**. Le thème de départ est *Galerie*. Le thème, la clarté et la police sont retenus d'une page à l'autre. `Ctrl+K` ouvre la console, qui cherche partout.
 
 Sans action pendant {PAUSE["accueil"]} secondes sur l'accueil ({PAUSE["pages"]} ailleurs), un écran de pause donne l'heure. La console permet de l'arrêter, comme les images animées et les effets. Le réglage « moins d'animations » du système est respecté.
 
 ## Refaire le site
 
-Il faut Python 3.12 ou plus récent avec Pillow et numpy, FFmpeg si une vidéo change, le dossier complet avec ses images, et un fichier `_site/ecartes.local` (vide, ou une image à ne pas montrer par ligne).
+Il faut Python 3.12 ou plus récent avec Pillow et numpy, FFmpeg si une vidéo ou une musique change, le dossier complet avec ses images, et un fichier `_site/ecartes.local` (vide, ou une image à ne pas montrer par ligne).
 
 ```
 python _site/generer.py --sans-inscription
 ```
 
-Une image ajoutée dans un dossier apparaît partout. Un nouveau dossier demande une ligne dans `DOSSIERS`, au début de `generer.py`. Les originaux ne sont jamais modifiés. Une copie exacte (même contenu, autre nom ou autre dossier) reste à sa place, mais l'image n'est montrée qu'une fois : il y en a {len(images.doublons.trouver())}.
+Une image ajoutée dans un dossier apparaît partout ; une musique (MP3 ou MP4) posée dans `musique` aussi. Un nouveau dossier demande une ligne dans `DOSSIERS`, au début de `generer.py`. Les originaux ne sont jamais modifiés. Une copie exacte (même contenu, autre nom ou autre dossier) reste à sa place, mais n'est montrée qu'une fois : il y en a {len(images.doublons.trouver())}.
 
 ## Vérifier le site
 
@@ -838,22 +953,25 @@ def main():
     if inconnues:
         sys.exit(f"Option inconnue : {', '.join(sorted(inconnues))} (option : --sans-inscription)")
     M, cats, autres = lire_collection()
-    C, grs = chiffres(M), graines(M)
+    C, grs, mus = chiffres(M), graines(M), lire_musiques(M)
     # toutes les couleurs que la lumière ou le verre peuvent poser derrière un texte : couleurs des images et des thèmes
     T = np.array([hx(c) for c in sorted({c for m in M for c in m["c"]} | {c for t in themes.roue() for c in t[3]})], dtype=float)
     ambs = {k: ambiance([hx(c) for c in g["g"]], T) for k, g in grs.items()}
     pals = palettes(T)
     print(f"Profil : {len(M)} éléments en {len(cats)} dossiers (racine comprise), {poids_fr(sum(m['o'] for m in M))}, {sum(m['n'] > 1 for m in M)} animés ; {len(autres)} autres fichiers")
-    print(f"Données : donnees.js {donnees(M, cats, C, grs, pals, ambs) / 1e3:.0f} ko ; {len(C)} séries de chiffres")
-    page_accueil(M, cats, autres)
+    print(f"Données : donnees.js {donnees(M, cats, C, grs, pals, ambs, mus) / 1e3:.0f} ko ; {len(C)} séries de chiffres ; {len(mus)} morceaux")
+    page_accueil(M, cats, autres, mus)
     faites = pages_series(M, cats)
     page_presse()
     page_numeros(M, C)
-    lisezmoi(M, cats, C, autres)
-    for f in set(os.listdir(PAGES)) - {*faites, "presse.html", "numeros.html"}:   # une page d'une génération précédente devenue inutile
+    spectres(mus)
+    page_ecoute(mus)
+    lecteur(mus)
+    lisezmoi(M, cats, C, autres, mus)
+    for f in set(os.listdir(PAGES)) - {*faites, "presse.html", "numeros.html", "ecoute.html"}:   # une page d'une génération précédente devenue inutile
         if f.endswith(".html"):
             os.remove(os.path.join(PAGES, f))
-    print(f"Pages : index.html · pages/ ({len(faites)} galeries, presse, numéroteur) · Bureau à {MONTEE}")
+    print(f"Pages : index.html · pages/ ({len(faites)} galeries, presse, numéroteur, écoute) · Bureau à {MONTEE}")
     print("Modules : " + ", ".join(k for k, v in MODULES.items() if v))
     print("Écartés : " + ", ".join(k for k, v in MODULES.items() if not v))
     print(f"Palette choisie : {PALETTE} ; thèmes : {len(pals)} du catalogue + {len(grs)} images × jour/nuit")

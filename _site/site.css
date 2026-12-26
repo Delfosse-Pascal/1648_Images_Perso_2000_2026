@@ -152,6 +152,11 @@ html body header.ancre-menu:has(nav.menu:not(.menu-local)) nav.menu-local { disp
 /* ⌂ pastel (glyphe #1f1020) : imposé sur tous les sites */
 html body #btn-accueil .dock-ico { color: #1f1020; background: linear-gradient(120deg, #fbc2eb, #a6c1ee, #d4fc79, #ffecd2, #89f7fe, #e0c3fc, #ffd56b, #fbc2eb) 0 0 / 400% 100%; animation: arcenciel 7s linear infinite; }
 @keyframes arcenciel { to { background-position: 400% 0; } }
+/* ♫ miel : imposé sur tous les sites ; un égaliseur remplace la note quand le lecteur joue */
+html body #btn-musique .dock-ico { color: #2a1410; background: linear-gradient(135deg, #f6c3cf, #f3d9a0, #f0cd72); scale: calc(1 + var(--niveau, 0) * .16); }
+.eq { display: none; gap: 3px; align-items: flex-end; height: 20px; } .eq b { display: block; width: 4px; height: 100%; background: #2a1410; transform-origin: 50% 100%; animation: eq .9s ease-in-out infinite; } .eq b:nth-child(2) { animation-delay: -.3s; } .eq b:nth-child(3) { animation-delay: -.6s; }
+@keyframes eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+html.musique-en-cours #btn-musique .eq { display: flex; } html.musique-en-cours #btn-musique .glyphe { display: none; }
 
 /* 5. Boutons, champs, titres ; style flamme (§4) : décor seul, figé en mouvement réduit */
 html body :is(.bouton, .filtre, :is(a, button, label).mini) {
@@ -393,10 +398,10 @@ html.js-revele .revele { transition: translate .9s var(--doux); }
   html body .ancre-menu nav.menu a { white-space: nowrap !important; }
   #cs-liste li { grid-template-columns: 58px minmax(0, 1fr); } #cs-liste li small { grid-column: 2; text-align: left; } #cs-liste li small:empty { display: none; }
 }
-@media (max-width: 560px) {
+@media (max-width: 680px) {
   :root { --barre: 82px; } /* barre mesurée 70 + 12 */
-  .dock { gap: 0; padding: 0; } .dock-btn { width: calc(100vw / 6); max-width: 80px; height: 70px; }
-  .dock-ico { width: calc(100vw / 6 - 16px); max-width: 40px; height: auto; aspect-ratio: 1; margin: 5px; font-size: 17px; box-shadow: 0 0 0 1.5px #ffffff, 3px 2px 0 1.5px #e10600, -3px 2px 0 1.5px #8a8a8a; }
+  .dock { gap: 0; padding: 0; } .dock-btn { width: calc(100vw / 7); max-width: 80px; height: 70px; }
+  .dock-ico { width: calc(100vw / 7 - 14px); max-width: 40px; height: auto; aspect-ratio: 1; margin: 5px; font-size: 17px; box-shadow: 0 0 0 1.5px #ffffff, 3px 2px 0 1.5px #e10600, -3px 2px 0 1.5px #8a8a8a; }
   .dock-lib { position: absolute !important; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); } /* le nom est lu par les lecteurs d'écran */
 }
 @media (max-width: 360px) { html body .bouton { white-space: normal; } }
@@ -441,7 +446,7 @@ html.effets-reduits :is(.roue-coeur, .roue-anneau, #aurore i, .ruban-bande, .tit
 @media (prefers-reduced-motion: reduce) {
   html, html *, html *::before, html *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; animation-delay: 0s !important; scroll-behavior: auto !important; }
   html .titre-cinetique .l::before { display: none; } html .titre-cinetique .l::after { animation: none !important; }
-  html :is(.titre-cinetique .l, .ruban-bande, #btn-accueil .dock-ico) { animation: none !important; }
+  html :is(.titre-cinetique .l, .ruban-bande, #btn-accueil .dock-ico, .eq b) { animation: none !important; }
   html body footer.ruban .ruban-piste { overflow-x: auto; }
   html.cap-defilement .revele, html .revele { animation: none !important; translate: none !important; }
   #inondation { display: none !important; }

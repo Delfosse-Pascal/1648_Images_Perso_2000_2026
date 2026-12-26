@@ -70,6 +70,7 @@ function palier() {
 function image(now) {
   var et = E.etat, fixe = tFige != null, t = fixe ? tFige : (now - t0) / 1000 + 12, dt = Math.min(0.1, (now - (dernier || now)) / 1000), k = api.images;
   if (et) {
+    if (!fixe && et.niveau) t0 -= dt * 2200 * et.niveau; // la musique presse le temps : les flammes montent plus vite
     var cs = api.couleurs = et.couleurs(), lisse = fixe || !k ? 1 : Math.min(1, dt * 6); // fondu d'environ 500 ms
     vers(c1, rgb(cs[0]), lisse); vers(c2, rgb(cs[1]), lisse); vers(c3, rgb(cs[2] || cs[0]), lisse);
   }

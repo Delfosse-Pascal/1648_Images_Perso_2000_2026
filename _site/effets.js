@@ -12,8 +12,8 @@ function pluriel(n, mot) { return nb(n) + "\xa0" + mot + (n > 1 ? "s" : ""); }
 function remarquable() { return T[Math.floor(Math.random() * T.length)]; }
 
 /* État partagé avec le moteur de lumière */
-var etat = E.etat = { fiche: null, vedette: null };
-etat.courant = function () { return etat.vedette || etat.fiche; };
+var etat = E.etat = { fiche: null, vedette: null, joue: null };
+etat.courant = function () { return etat.vedette || etat.joue || etat.fiche; };
 etat.couleurs = function () {
   var s = etat.courant(), cs = H.style, g = ["--g1", "--g2", "--g3"].map(function (n) { return cs.getPropertyValue(n).trim() || "#e10600"; });
   if (s && S.lire("cameleon") === "1") return [s.c1, s.c2, s.c3];
@@ -207,7 +207,7 @@ function initVeille() {
   var minut = 0, suite = 0, tic = 0, raf = 0, essai = 0, tours = 0, t0 = 0, der = 0, coupee = S.lire("pause") === "non", avant = null, zone = null, decor = null, horloge = null, heure = null, date = null, style = null;
   function libre() { // rien d'ouvert, rien en cours, rien de choisi
     var a = D.activeElement, s = getSelection();
-    return !D.hidden && !D.querySelector('dialog[open], [aria-busy="true"]') && !(a && a.matches("input, textarea, select")) && !(s && !s.isCollapsed && String(s).trim());
+    return !D.hidden && !D.querySelector('dialog[open], [aria-busy="true"]') && ![].some.call(D.querySelectorAll("video"), function (v) { return !v.paused; }) && !(a && a.matches("input, textarea, select")) && !(s && !s.isCollapsed && String(s).trim());
   }
   function armer() { clearTimeout(minut); if (!coupee) minut = setTimeout(function () { if (libre()) lancer(); else armer(); }, attente); }
   function essayer(f) { try { return f(); } catch (e) { console.warn("effets.js : écran de pause", veille.style, e); quitter(); if (zone) zone.removeAttribute("data-style"); } } // un style qui casse laisse l'heure et la date seules

@@ -109,7 +109,7 @@ function creer(cv) {
   t.pointer = function (e) { if (!e) { vif = 0; souris = [-9999, -9999]; } else { var r = cv.getBoundingClientRect(); souris = [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; vif = 1; } lancer(); };
   t.montrer = function (i) { choisi = i; lancer(); };
   function dessiner(now) {
-    var dt = Math.min(0.05, (now - avant) / 1000) || 0.016; avant = now; if (prog < 1) prog = Math.min(1, prog + dt / 1.7); meleV += (mele - meleV) * Math.min(1, dt * 3); if (t.vivant && !S.reduit()) temps += dt;
+    var dt = Math.min(0.05, (now - avant) / 1000) || 0.016; avant = now; if (prog < 1) prog = Math.min(1, prog + dt / 1.7); meleV += (mele - meleV) * Math.min(1, dt * 3); if (t.vivant && !S.reduit()) temps += dt * (1 + 3 * (window.EFFETS.etat.niveau || 0));
     gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(pg.pg); gl.bindVertexArray(vao); if (tex) gl.bindTexture(gl.TEXTURE_2D, tex);
     pg.poser({ res: [W, H], souris: souris, prog: [prog], temps: [temps], cols: [ATL && ATL.cols || 1], lignes: [ATL && ATL.lignes || 1], loupe: [H * 0.075], vif: [vif], zoom: [-1], mele: [meleV], texte: [tex ? 1 : 0] }); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, N);
     if (choisi >= 0) { var o = choisi * 52; [3, 3, 3, 3, 1].reduce(function (p, n, k) { gl.vertexAttribPointer(k, n, gl.FLOAT, false, 52, p); return p + n * 4; }, o); pg.poser({ zoom: [0], mele: [0] }); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 1); [3, 3, 3, 3, 1].reduce(function (p, n, k) { gl.vertexAttribPointer(k, n, gl.FLOAT, false, 52, p); return p + n * 4; }, 0); } // l'image visée, au-dessus des autres

@@ -1,12 +1,13 @@
 {
  "id": "1648_Images_Perso_2000_2026",
- "titre": "Entretoile · 1 399 images et une vidéo",
+ "titre": "Entretoile · 1 399 images, une vidéo et 16 morceaux",
  "date": "2026-12-26",
  "palette": "galerie",
- "medias": 1400,
+ "medias": 1416,
  "types": [
   "image",
-  "vidéo"
+  "vidéo",
+  "musique"
  ],
  "apercu": "_site/apercu.jpg",
  "curseur": {
