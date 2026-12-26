@@ -246,7 +246,8 @@ html.mur-peint .hero { background: none; }
 html body footer.ruban { position: relative; z-index: 1; margin: 3.6rem 0 0; padding: .7rem 0 0; background: var(--verre) !important; color: var(--texte); border-top: 3px solid var(--accent1); overflow: clip; content-visibility: auto; contain-intrinsic-size: auto 104px; }
 .ruban-titre { margin: 0 0 .5rem; text-align: center; font: 600 .9rem var(--ui); color: var(--texte); }
 .ruban-piste { position: relative; height: 60px; overflow: hidden; cursor: pointer; background: #111111; }
-.ruban-bande { position: absolute; left: 0; top: 0; height: 100%; width: calc(var(--w) * 2); background-size: var(--w) 100% !important; background-repeat: repeat-x !important; animation: defile 240s linear infinite; }
+.ruban-bande { position: absolute; left: 0; top: 0; height: 100%; display: flex; width: calc(var(--w) * 2); animation: defile 240s linear infinite; }
+.ruban-bande i { flex: 0 0 var(--w); background: var(--ruban) 0 0 / 100% 100% no-repeat; } /* deux moitiés : Chrome ne dessine pas une image répétée sur 112 000 px */
 .ruban-piste:hover .ruban-bande { animation-play-state: paused; }
 .ruban-piste.arret .ruban-bande { animation: none; transition: transform .25s var(--doux); }
 @keyframes defile { to { transform: translateX(calc(var(--w) * -1)); } }

@@ -622,7 +622,7 @@ function onde(e) { // au toucher : une onde brève au point de contact
 function ruban() {
   var f = D.querySelector("footer.ruban"); if (!f || !MOD.ruban || !N) return;
   var PX = 40, W = N * PX, sel = 0, l0 = TOUS[0];
-  f.innerHTML = "<h2 class=\"ruban-titre\">Toute la collection sur une bande</h2><p class=\"ruban-titre\">Au clavier\xa0: Tab jusqu’à la bande, puis ← et →.</p><div class=\"ruban-piste\"><div class=\"ruban-bande\" style=\"--w:" + W + "px;background-image:url(" + R + "_site/ruban.jpg)\"></div>" +
+  f.innerHTML = "<h2 class=\"ruban-titre\">Toute la collection sur une bande</h2><p class=\"ruban-titre\">Au clavier\xa0: Tab jusqu’à la bande, puis ← et →.</p><div class=\"ruban-piste\"><div class=\"ruban-bande\" style=\"--w:" + W + "px;--ruban:url(" + new URL(R + "_site/ruban.jpg", location.href).href + ")\"><i></i><i></i></div>" +
     "<span class=\"ruban-marque\" aria-hidden=\"true\"></span><span class=\"ruban-loupe\" aria-hidden=\"true\"></span></div><a class=\"ruban-lien\" data-voir data-i=\"0\" href=\"" + esc(lien(l0)) + "\">" + esc(l0.titre) + "</a>";
   var piste = f.querySelector(".ruban-piste"), bande = f.querySelector(".ruban-bande"), loupe = f.querySelector(".ruban-loupe"), lk = f.querySelector(".ruban-lien");
   function indice(x) { var r = bande.getBoundingClientRect(); return ((Math.floor((x - r.left) / PX) % N) + N) % N; }
