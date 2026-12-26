@@ -1,0 +1,12 @@
+/* La grande trame : posée sur la toile du shader, sans cadre */
+#trame { position: relative; display: grid; justify-items: center; gap: .6rem; min-width: 0; color: #ffffff; }
+#trame canvas { display: block; width: 100%; height: min(calc(100vh - 440px), 50vw); min-height: 380px; touch-action: pan-y; } #trame canvas:focus-visible { outline-offset: -4px !important; box-shadow: none !important; }
+#trame.depose canvas { outline: 4px dashed #ffffff; outline-offset: -6px; }
+.tr-haut { justify-content: center; } .tr-bas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem .6rem; margin: 0; padding: .5rem .9rem; color: #ffffff; background: #111111; } html body .tr-bas #tr-mot { width: 9.5rem; }
+.tr-nom { display: flex; align-items: center; justify-content: space-between; gap: .3rem 1rem; width: min(100%, 620px); min-height: 48px; margin: 0; padding: .35rem .45rem .35rem 1rem; color: #111111; background: #ffffff; border-left: 8px solid #e10600; font: 600 1rem/1.3 var(--ui); } .tr-nom span { overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+html body .tr-nom .bouton { flex: none; padding: .42rem .95rem; color: #ffffff; background: #111111; border-color: #111111; }
+html body .tr-fichier { position: relative; } .tr-fichier input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .tr-fichier:focus-within { outline: 3px solid #ff7a6e; outline-offset: 3px; }
+#trame.repli { padding: 1.4rem 0; } #trame.repli .mots { justify-content: center; }
+@media (max-width: 1000px) { #trame canvas { height: min(70vh, 92vw); min-height: 300px; } }
+@media (max-width: 620px) { html body .tr-haut .filtre { padding: .5rem .6rem; font-size: .84rem; } }
+html.sans-trame [data-tramer], html.sans-trame #visionneuse a[href*='#trame-'] { display: none !important; }

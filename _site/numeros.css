@@ -1,0 +1,13 @@
+/* Le numéroteur : le nombre en grand, puis les séries de chiffres */
+.nu-table { display: grid; gap: 1.2rem; margin-bottom: 2.6rem; }
+#nu-sortie { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3rem .4rem; min-height: 250px; padding: 1.4rem; color: #111111; background: radial-gradient(circle, #dedede 0 1px, transparent 1.5px) 0 0 / 11px 11px, #f4f4f4; border: 14px solid #1d1d1d; border-radius: 4px; }
+#nu-sortie.nuit { color: #ffffff; background: radial-gradient(circle, #3a3a3a 0 1px, transparent 1.5px) 0 0 / 11px 11px, #1d1d1d; }
+.nu-chiffre.absente::before { content: attr(data-c); display: block; padding: 0 .12em; font: 700 var(--h, 140px)/1 var(--titre); color: #111111; background: #ffffff; }
+html body .nu-chiffre { display: block; border-radius: 4px; } .nu-chiffre img { display: block; height: var(--h, 140px); width: auto; max-width: 84vw; object-fit: contain; } .nu-chiffre:hover { background: #ffffff; } #nu-sortie :focus-visible { outline-color: #e10600 !important; box-shadow: 0 0 0 6px #ffffff !important; }
+.nu-signe { font: 700 calc(var(--h, 140px) * .7)/1 var(--titre); color: inherit; } .nu-signe.blanc { width: calc(var(--h, 140px) * .3); } .nu-vide { font: 600 1.1rem var(--ui); color: inherit; }
+.nu-outils { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; } html body #nu-saisie { width: 13rem; font: 700 1.25rem var(--mono); }
+#nu-series { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+html body .nu-serie { display: grid; grid-template-columns: 8.5rem repeat(10, minmax(0, 1fr)); gap: .4rem; align-items: center; width: 100%; padding: .45rem .7rem; color: var(--texte); background: var(--fond-carte); border: 1.5px solid var(--bordure); border-radius: 8px; text-align: left; } html body .nu-serie:hover { border-color: var(--accent1); } html body .nu-serie[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--accent1); }
+.nu-serie b { font: 600 1.05rem/1.2 var(--titre); font-stretch: 82%; color: var(--texte); overflow-wrap: anywhere; } .nu-serie .vitre { aspect-ratio: 1; padding: 6%; }
+@media (max-width: 620px) { html body .nu-serie { grid-template-columns: repeat(5, minmax(0, 1fr)); } .nu-serie b { grid-column: 1 / -1; } #nu-sortie { min-height: 160px; padding: .7rem; border-width: 9px; } }
+@media (forced-colors: active) { html body .nu-serie { border: 1px solid CanvasText; } }

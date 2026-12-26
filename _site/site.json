@@ -1,0 +1,20 @@
+{
+ "id": "1648_Images_Perso_2000_2026",
+ "titre": "Entretoile · 1 399 images et une vidéo",
+ "date": "2026-12-26",
+ "palette": "galerie",
+ "medias": 1400,
+ "types": [
+  "image",
+  "vidéo"
+ ],
+ "apercu": "_site/apercu.jpg",
+ "curseur": {
+  "forme": "mire de calage d'imprimeur : une croix fine et trois anneaux de 24 px qui ne se confondent qu'au repos, sans plaque",
+  "centre": "point blanc de 4 px cerclé de nuit, exactement sur le point visé",
+  "couleur": "les trois anneaux prennent les trois couleurs mesurées de l'image survolée ; au repos rouge clair, gris et blanc",
+  "trainee": "points de trame posés sur une grille fixe, gros sous la souris puis de plus en plus petits (canvas)",
+  "survol": "quatre traits de coupe se ferment aux coins de la carte + étiquette « nom, taille, type »",
+  "clic": "éclaboussure de 8 à 14 gouttes aux trois encres, qui retombent en points"
+ }
+}

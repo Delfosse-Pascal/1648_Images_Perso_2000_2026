@@ -1,0 +1,20 @@
+# Liste blanche : seuls les fichiers texte de la racine et des sous-dossiers directs sont versionnés.
+*
+!*/
+# Profondeur : tout dossier de niveau 2 ou plus est ignoré (ex. _site/tests/, _site/cache/, Curseur_D/Curseurs_A/)
+/*/*/
+!.gitignore
+!*.html
+!*.htm
+!*.css
+!*.js
+!*.json
+!*.md
+!*.txt
+!*.py
+# Copies réduites des images : elles restent sur l'ordinateur
+/_site/atlas.js
+/_site/paquets/
+# Propre à la machine
+Thumbs.db
+desktop.ini
