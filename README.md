@@ -14,7 +14,7 @@ Le dossier local contient en plus :
 
 | Dossier local | Contenu |
 |---|---|
-| les 15 dossiers d'images et la vidéo | 1 400 fichiers, 172,4 Mo |
+| les 15 dossiers d'images et la vidéo | 1 400 fichiers différents, 172,4 Mo |
 | `_site/vignettes/`, `_site/paquets/`, `_site/atlas.js`, `_site/ruban.jpg` | les versions réduites (refaites par `images.py`) |
 | `_site/tests/` | le banc de test et le contrôle des liens |
 | `_site/cache/` | les mesures déjà faites |
@@ -44,7 +44,7 @@ Il faut Python 3.12 ou plus récent avec Pillow et numpy, FFmpeg si une vidéo c
 python _site/generer.py --sans-inscription
 ```
 
-Une image ajoutée dans un dossier apparaît partout. Un nouveau dossier demande une ligne dans `DOSSIERS`, au début de `generer.py`. Les originaux ne sont jamais modifiés.
+Une image ajoutée dans un dossier apparaît partout. Un nouveau dossier demande une ligne dans `DOSSIERS`, au début de `generer.py`. Les originaux ne sont jamais modifiés. Une copie exacte (même contenu, autre nom ou autre dossier) reste à sa place, mais l'image n'est montrée qu'une fois : il y en a 242.
 
 ## Vérifier le site
 

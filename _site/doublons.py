@@ -1,5 +1,5 @@
-"""Écarte les copies exactes (SHA-256) dans <dossier>_DOUBLONS. Journal écrit AVANT tout déplacement.
-Usage : python doublons.py [--faire]   (sans --faire : essai à blanc)"""
+"""Copies exactes (SHA-256) de la collection. Elles restent dans leurs dossiers ; images.py appelle trouver() pour ne montrer chaque image qu'une fois.
+Usage : python doublons.py   (liste seulement ; --faire les sortirait dans <dossier>_DOUBLONS, journal écrit avant tout déplacement)"""
 import csv, hashlib, re, shutil, sys
 from collections import defaultdict
 from pathlib import Path
@@ -25,12 +25,11 @@ def cle(p):
             [(0, int(x), "") if x.isdigit() else (1, 0, x.lower()) for x in re.split(r"(\d+)", rel.as_posix()) if x])
 
 
-def main():
-    if JOURNAL.exists():
-        sys.exit("Journal déjà présent : le tri a déjà été fait.")
+def trouver():
+    """→ [(copie, exemplaire montré, octets, sha256)]"""
     tailles, groupes = defaultdict(list), defaultdict(list)
     for p in RACINE.rglob("*"):
-        if p.is_file() and p.relative_to(RACINE).parts[0] != "_site":
+        if p.is_file() and p.relative_to(RACINE).parts[0] not in ("_site", "pages", ".git"):
             tailles[p.stat().st_size].append(p)
     for ps in tailles.values():
         if len(ps) > 1:
@@ -41,11 +40,18 @@ def main():
         if len(ps) > 1:
             ps.sort(key=cle)
             lignes += [(p.relative_to(RACINE).as_posix(), ps[0].relative_to(RACINE).as_posix(), p.stat().st_size, h) for p in ps[1:]]
+    return lignes
+
+
+def main():
+    lignes = trouver()
     print(len(lignes), "copies,", round(sum(l[2] for l in lignes) / 1e6, 1), "Mo")
     if "--faire" not in sys.argv:
         for l in lignes[:6] + lignes[-6:]:
             print("  ", l[0], "→ gardé :", l[1])
         return
+    if JOURNAL.exists():
+        sys.exit("Journal déjà présent : le tri a déjà été fait.")
     CIBLE.mkdir()
     for j in (JOURNAL, CIBLE / "journal_doublons.csv"):
         with open(j, "w", newline="", encoding="utf-8-sig") as f:
@@ -60,4 +66,5 @@ def main():
     print("déplacées :", sum(1 for p in CIBLE.rglob("*") if p.is_file()) - 2)
 
 
-main()
+if __name__ == "__main__":
+    main()
